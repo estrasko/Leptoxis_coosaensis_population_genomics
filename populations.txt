@@ -1,24 +1,17 @@
 ### Populations
 
-### Multiple SNPs per Locus
+### Multiple SNPs per Locus, r80
 
-populations -P /home/eks0112/populations_LC/params-test_m3M3n3 \
---popmap /home/eks0112/populations_LC/LT-pop-map.txt \
--t 16 -O /home/eks0112/populations_LC/LC_multiple_R80_mac1/ \
--R 0.8 --min-mac 3 --max-obs-het 0.5 --fasta-samples --vcf --radpainter --structure --genepop --plink --phylip-var --fstats
+/usr/local/genome/stacks-2.66/bin/populations -P /home/eks0112/populations_LC/params-test_m3M3n3 --popmap /home/eks0112/populations_LC/LT-pop-map.txt -O /home/eks0112/populations_LC/LC_multiple_p4_r80/ -p 4 -r 0.8 --max-obs-het 0.70 --vcf --vcf-all -t 8
 
+### Single SNP per Locus, r80
 
-### Single SNP per Locus
+/usr/local/genome/stacks-2.66/bin/populations -P /home/eks0112/populations_LC/params-test_m3M3n3 --popmap /home/eks0112/populations_LC/LT-pop-map.txt -O /home/eks0112/populations_LC/LC_single_p4_r80/ -p 4 -r 0.8 --max-obs-het 0.70 --write-single-snp --vcf --structure --genepop --plink --radpainter --treemix -t 8
 
-populations -P /home/eks0112/populations_LC/params-test_m3M3n3 \
---popmap /home/eks0112/populations_LC/LT-pop-map.txt \
--t 16 -O /home/eks0112/populations_LC/LC_single_R80_mac1/ \
--R 0.8 --min-mac 3 --max-obs-het 0.5 --fasta-samples --vcf --radpainter --structure --genepop --plink --phylip-var --fstats --treemix --write-single-snp
+### Multiple SNPs per Locus, r1.0
 
+/usr/local/genome/stacks-2.66/bin/populations -P /home/eks0112/populations_LC/params-test_m3M3n3 --popmap /home/eks0112/populations_LC/LT-pop-map.txt -O /home/eks0112/populations_LC/LC_multiple_p4_r100/ -p 4 -r 1.0 --max-obs-het 0.70 --vcf --vcf-all -t 8
 
-### Populations Updated for R100 (Strict data missing filter)
+### Single SNPs per Locus, r1.0
 
-populations -P /home/eks0112/populations_LC/params-test_m3M3n3 \
---popmap /home/eks0112/populations_LC/LT-pop-map.txt \
--t 16 -O /home/eks0112/populations_LC/LC_single_R1.0_mac3/ \
--R 1.0 --min-mac 3 --max-obs-het 0.5 --fasta-samples --vcf --radpainter --structure --genepop --plink --phylip-var --fstats --treemix --write-single-snp
+/usr/local/genome/stacks-2.66/bin/populations -P /home/eks0112/populations_LC/params-test_m3M3n3 --popmap /home/eks0112/populations_LC/LT-pop-map.txt -O /home/eks0112/populations_LC/LC_single_p4_r100/ -p 4 -r 1.0 --max-obs-het 0.70 --fasta-samples --vcf --radpainter --structure --genepop --plink --phylip-var --fstats --treemix --write-single-snp -t 8
