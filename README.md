@@ -16,6 +16,7 @@ The following scripts utilized LepCo_M:
 ‣ IBD
 ‣ divmigrate
 ‣ fineradstructure
+‣ sumstats (including haps)
 
 Allelic richness utilized haplotypes from the LepCo_M dataset generated in populations.
 
