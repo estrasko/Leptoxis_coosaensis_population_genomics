@@ -1,0 +1,25 @@
+# R scripts taken from Nathan Whelan's repository, "better-RADseq-summary-stats", see citation at end of script.
+
+install.packages("remotes")
+remotes::install_github("NathanWhelan/better-RADseq-summary-stats", build_vignettes = TRUE)
+
+library(RADdiversity)
+haps     <- ("C:/Users/eliza/OneDrive/Auburn/Leptoxis_coosaensis/Code_files/new_pops_reruns_LC_oct2026/LC_multiple_p4_r80/populations.haps.vcf")
+snps     <- ("C:/Users/eliza/OneDrive/Auburn/Leptoxis_coosaensis/Code_files/new_pops_reruns_LC_oct2026/LC_multiple_p4_r80/populations.snps.vcf")
+popmap   <- ("C:/Users/eliza/OneDrive/Auburn/Leptoxis_coosaensis/Code_files/pop-map.txt")
+sumstats <- ("C:/Users/eliza/OneDrive/Auburn/Leptoxis_coosaensis/Code_files/new_pops_reruns_LC_oct2026/LC_multiple_p4_r80/populations.sumstats_summary.tsv")
+
+set.seed(2024)                                                       # reproducible intervals
+div_haps <- diversity_stats(haps, popmap, g = 20)                    # Fis, Ar, private alleles
+div_snps <- diversity_stats(snps, popmap, g = 20, sites = sumstats)  # Ho, He, per-site values, private SNPs
+summary(div_haps)                     # each estimate (SE), what to take, checks
+summary(div_snps)
+diversity_table(div_snps, div_haps)   # one table for your paper, with a caption
+
+het <- het_between_pops(snps, popmap)       # do populations differ in heterozygosity?
+summary(het)
+dif <- differentiation_stats(haps, popmap)  # FST and Jost's D
+summary(dif)
+write_pairwise_table(dif, "pairwise_fst.csv")  # pairwise FST table for a paper (stat = "D" for Jost's D)
+
+citation("RADdiversity")
